@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Personal</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 25px;
+            max-width: 900px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 6px;
+            width: 250px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Registro de Personal</h1>
+
+    <form th:action="@{/guardar}" th:object="${personal}" method="post">
+
+        <input type="text" th:field="*{nombre}" placeholder="Nombre" required>
+
+        <input type="text" th:field="*{apellido}" placeholder="Apellido" required>
+
+        <input type="text" th:field="*{ciudad}" placeholder="Ciudad">
+
+        <input type="text" th:field="*{telefono}" placeholder="Teléfono">
+
+        <select th:field="*{sexo}">
+            <option value="">Seleccione sexo</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+        </select>
+
+        <input type="email" th:field="*{email}" placeholder="Correo electrónico">
+
+        <label>Fecha de nacimiento:</label>
+        <input type="date" th:field="*{fechanac}">
+
+        <input type="number" step="0.01" th:field="*{salario}" placeholder="Salario">
+
+        <input type="text" th:field="*{profesion}" placeholder="Profesión">
+
+        <button type="submit">Guardar Personal</button>
+
+    </form>
+
+    <h2>Personal Registrado</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Ciudad</th>
+                <th>Teléfono</th>
+                <th>Sexo</th>
+                <th>Email</th>
+                <th>Fecha Nac.</th>
+                <th>Salario</th>
+                <th>Profesión</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="p : ${personales}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.nombre}"></td>
+                <td th:text="${p.apellido}"></td>
+                <td th:text="${p.ciudad}"></td>
+                <td th:text="${p.telefono}"></td>
+                <td th:text="${p.sexo}"></td>
+                <td th:text="${p.email}"></td>
+                <td th:text="${p.fechanac}"></td>
+                <td th:text="${p.salario}"></td>
+                <td th:text="${p.profesion}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
